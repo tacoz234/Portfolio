@@ -5,6 +5,31 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const projectDetails = {
+        "carryover": {
+            title: "Carryover",
+            tools: ["Rust", "Swift", "Cross-Platform"],
+            description: "Encrypted, cross-platform clipboard sharing for macOS, Windows, Linux, and iPhone. Shares text and images between paired devices over a local network or Tailscale with QR/invite pairing and no cloud account required.",
+            image: "assets/carryover.png",
+            iframe: "https://tacoz234.github.io/CarryOver/",
+            github: "https://github.com/tacoz234/CarryOver",
+            live: "https://tacoz234.github.io/CarryOver/"
+        },
+        "venn-daily": {
+            title: "Venn-Daily",
+            tools: ["JavaScript", "HTML", "CSS", "SVG"],
+            description: "A daily deduction word puzzle played on an interactive 3-circle SVG Venn diagram. Players deduce three hidden circle rules and sort seven words into the seven intersecting fields within three attempts, with drag-and-drop or tap placement and shareable results.",
+            image: "assets/venndaily.png",
+            iframe: "https://tacoz234.github.io/venndaily/",
+            live: "https://tacoz234.github.io/venndaily/"
+        },
+        "blackout": {
+            title: "Blackout",
+            tools: ["Swift", "C#", "Python"],
+            description: "A lightweight native app for macOS, Windows, and Linux that turns any or all displays pure black (#000000) to protect OLED screens. Lives in the menu bar or system tray with global hotkeys, per-display blackout, zero-polling CPU usage, and SHA-256 verified auto-updates via GitHub Releases.",
+            image: "assets/blackout.svg",
+            github: "https://github.com/tacoz234/blackout",
+            live: "https://github.com/tacoz234/blackout/releases"
+        },
         "isopod": {
             title: "Isopod Minecraft Server",
             tools: ["Docker", "Python", "REST APIs"],
@@ -66,14 +91,14 @@ document.addEventListener("DOMContentLoaded", function () {
         python: { name: "Python", details: "Extensive experience in algorithm design (CS452), data science (DATA200), and internship work at Noblis." },
         java: { name: "Java", details: "Core language for academic projects (CS159, CS240, CS345) including data structures and software engineering." },
         javascript: { name: "JavaScript", details: "Full-stack development for personal projects and CS343, including React and Node.js." },
-        rust: { name: "Rust", details: "Focused on systems programming and memory safety explored in Programming Languages (CS430)." },
+        rust: { name: "Rust", details: "Focused on systems programming and memory safety explored in Programming Languages (CS430) and used to build Carryover." },
         c: { name: "C", details: "Low-level systems programming and hardware interaction (CS261, CS361)." },
         docker: { name: "Docker", details: "Containerization for consistent deployments, heavily used during Noblis internship." },
         git: { name: "Git", details: "Standard version control for all team and personal projects, including advanced branching and CI/CD." },
         kafka: { name: "Kafka", details: "Distributed streaming platform experience for high-throughput data handled at Noblis." },
         sql: { name: "SQL", details: "Database design and complex querying explored in Database Systems (CS374)." },
         numpy: { name: "NumPy", details: "Mathematical computing for machine learning and data analysis projects." },
-        swift: { name: "Swift", details: "Primary language for iOS development, specifically the NoXcuses app." },
+        swift: { name: "Swift", details: "Used for iOS and macOS development, including Xact Training, Carryover, and Blackout." },
         ruby: { name: "Ruby", details: "Used for scripting and building the Terminal Spreadsheet project." },
         latex: { name: "LaTeX", details: "Professional document preparation for technical reports and academic papers." }
     };
