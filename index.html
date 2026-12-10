@@ -4,27 +4,54 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#141414" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#E5E5E2" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0A0A0A" media="(prefers-color-scheme: dark)">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="description" content="Cole Determan: AI / DevOps Engineer at MITRE and M.Eng. Computer Science student at Virginia Tech. Experience, projects, and résumé.">
     <title>Cole Determan — Portfolio</title>
+    <script>
+        (function () {
+            var root = document.documentElement;
+                        var theme = null;
+            try { theme = localStorage.getItem('theme'); } catch (e) { }
+            if (theme !== 'light' && theme !== 'dark') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            root.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap">
     <link rel="stylesheet" href="styles.css">
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
 
-<body data-theme="light">
-    <!-- Custom Cursor -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+<body>
+    <!-- Icon sprite -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+        <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 20 12 6 21Z"/></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 7h10v10M7 17 17 7"/></symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
 
     <!-- Mobile Header with Hamburger -->
     <header class="mobile-header">
-        <a href="#hero" class="mobile-logo">CD</a>
+        <a href="#hero" class="mobile-logo" aria-label="Cole Determan, back to top">CD</a>
         <div class="mobile-header-actions">
-            <div class="theme-toggle" id="theme-toggle-mobile" aria-label="Toggle theme">
-                <i data-lucide="sun" id="theme-icon-mobile"></i>
-            </div>
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle menu" aria-expanded="false">
+            <button type="button" class="theme-toggle" aria-label="Switch color theme">
+                <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+                <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+            </button>
+            <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -34,388 +61,342 @@
 
     <!-- Mobile Navigation Drawer / Overlay -->
     <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
-    <nav class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile" inert>
         <div class="mobile-menu-links">
-            <a href="#hero" class="mobile-nav-link active">Home</a>
-            <a href="#skills" class="mobile-nav-link">Skills</a>
-            <a href="#experience" class="mobile-nav-link">Experience</a>
-            <a href="#education" class="mobile-nav-link">Education</a>
             <a href="#projects" class="mobile-nav-link">Work</a>
+            <a href="#experience" class="mobile-nav-link">Experience</a>
+            <a href="#skills" class="mobile-nav-link">Skills</a>
+            <a href="#education" class="mobile-nav-link">Education</a>
             <a href="#contact" class="mobile-nav-link">Contact</a>
-            <a href="assets/ColeDetermanResume.pdf" target="_blank" class="mobile-nav-link resume-link">Resume <i data-lucide="external-link"></i></a>
+            <a href="assets/ColeDetermanResume.pdf" target="_blank" rel="noopener" class="mobile-nav-link resume-link">Resume <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
     </nav>
 
-    <!-- Desktop Floating Bottom Navigation -->
-    <nav class="nav-pill">
-        <a href="#hero" class="active">Home</a>
-        <a href="#skills">Skills</a>
-        <a href="#experience">Experience</a>
-        <a href="#education">Education</a>
+    <!-- Desktop Floating Navigation -->
+    <nav class="nav-pill" aria-label="Primary">
         <a href="#projects">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
-        <a href="assets/ColeDetermanResume.pdf" target="_blank">Resume</a>
-        <div class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-            <i data-lucide="sun" id="theme-icon"></i>
-        </div>
+        <a href="assets/ColeDetermanResume.pdf" target="_blank" rel="noopener">Resume</a>
+        <button type="button" class="theme-toggle" aria-label="Switch color theme">
+            <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+            <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="hero" class="hero reveal">
-        <div class="status-badge">
-            <div class="status-dot"></div>
-            AI / DEVOPS ENGINEER @ MITRE
-        </div>
-        <h1 class="hero-name">Cole Determan</h1>
-        <div class="hero-socials">
-            <a href="https://github.com/tacoz234" target="_blank" class="social-link" title="GitHub">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-github">
-                    <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                </svg>
-            </a>
-            <a href="https://linkedin.com/in/coledeterman" target="_blank" class="social-link" title="LinkedIn">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-linkedin">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                </svg>
-            </a>
-        </div>
-        <p class="hero-subtitle">
-            M.Eng. Computer Science student at Virginia Tech and AI / DevOps Engineer at MITRE, focused on
-            building
-            scalable cloud infrastructure, AI-driven workflows, and user-centric applications.
-        </p>
-        <div class="hero-actions">
-            <a href="assets/ColeDetermanResume.pdf" target="_blank" class="btn primary">
-                <i data-lucide="download"></i> Download Resume
-            </a>
-            <a href="#projects" class="btn secondary">View Work</a>
-        </div>
-    </section>
-
-    <!-- Quick Stats Bento Grid -->
-    <section class="container reveal">
-        <div class="bento-grid">
-            <div class="bento-item stats-main">
-                <div class="bento-label">Education</div>
-                <div class="bento-value">3.55 GPA</div>
-                <div class="bento-sub">Graduated Cum Laude @ JMU</div>
-            </div>
-            <div class="bento-item stats-accent">
-                <div class="bento-label">Experience</div>
-                <div class="bento-value">3</div>
-                <div class="bento-sub">Internships Completed</div>
-            </div>
-            <div class="bento-item">
-                <div class="bento-label">Projects</div>
-                <div class="bento-value">10</div>
-                <div class="bento-sub">Open Source Repos</div>
-            </div>
-            <div class="bento-item stats-dark">
-                <div class="bento-label">Status</div>
-                <div class="bento-value">Founder</div>
-                <div class="bento-sub">Technical Consultant</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Marquee Skills -->
-    <section id="skills" class="marquee">
-        <div class="marquee-content">
-            <div class="marquee-item" data-tool="python">Python</div>
-            <div class="marquee-item" data-tool="java">Java</div>
-            <div class="marquee-item" data-tool="javascript">JavaScript</div>
-            <div class="marquee-item" data-tool="rust">Rust</div>
-            <div class="marquee-item" data-tool="c">C</div>
-            <div class="marquee-item" data-tool="docker">Docker</div>
-            <div class="marquee-item" data-tool="git">Git</div>
-            <div class="marquee-item" data-tool="kafka">Kafka</div>
-            <div class="marquee-item" data-tool="sql">SQL</div>
-            <div class="marquee-item" data-tool="numpy">NumPy</div>
-            <div class="marquee-item" data-tool="swift">Swift</div>
-            <div class="marquee-item" data-tool="ruby">Ruby</div>
-            <div class="marquee-item" data-tool="latex">LaTeX</div>
-            <!-- Duplicate for loop -->
-            <div class="marquee-item" data-tool="python">Python</div>
-            <div class="marquee-item" data-tool="java">Java</div>
-            <div class="marquee-item" data-tool="javascript">JavaScript</div>
-            <div class="marquee-item" data-tool="rust">Rust</div>
-            <div class="marquee-item" data-tool="c">C</div>
-            <div class="marquee-item" data-tool="docker">Docker</div>
-            <div class="marquee-item" data-tool="git">Git</div>
-            <div class="marquee-item" data-tool="kafka">Kafka</div>
-            <div class="marquee-item" data-tool="sql">SQL</div>
-            <div class="marquee-item" data-tool="numpy">NumPy</div>
-            <div class="marquee-item" data-tool="swift">Swift</div>
-            <div class="marquee-item" data-tool="ruby">Ruby</div>
-            <div class="marquee-item" data-tool="latex">LaTeX</div>
-        </div>
-    </section>
-
-    <div class="container">
-        <!-- Experience & Education Log -->
-        <section id="experience" class="log-section reveal">
-            <div class="log-label">Experience</div>
-            <div class="log-entries">
-                <div class="log-entry">
-                    <div class="log-date">Jan 2027 — Present</div>
-                    <h3 class="log-title">AI / DevOps Engineer</h3>
-                    <div class="log-company">MITRE — McLean, VA (Hybrid)</div>
-                    <ul class="log-details">
-                        <li>Designing, prototyping, and delivering CI/CD pipelines, containerized deployments, and
-                            cloud/on-premises infrastructure automation.</li>
-                        <li>Integrating AI/ML capabilities and MLOps workflows into modern software and systems
-                            engineering practices.</li>
-                        <li>Collaborating with multidisciplinary teams to advance digital engineering and systems
-                            transformation initiatives.</li>
-                    </ul>
-                </div>
-                <div class="log-entry">
-                    <div class="log-date">Aug 2026 — Dec 2026</div>
-                    <h3 class="log-title">Junior Cloud DevOps Engineer</h3>
-                    <div class="log-company">KBR — Remote</div>
-                    <ul class="log-details">
-                        <li>Supported mission-critical government cloud modernization efforts, contributing to the
-                            development, automation, and operation of secure hybrid cloud environments.</li>
-                        <li>Collaborated with cloud architects, software engineers, and infrastructure teams to
-                            modernize enterprise workloads and improve operational efficiency.</li>
-                        <li>Implemented DevOps best practices across cloud and on-premises environments.</li>
-                    </ul>
-                </div>
-                <div class="log-entry">
-                    <div class="log-date">May 2026 — Aug 2026</div>
-                    <h3 class="log-title">Solution Architect Intern</h3>
-                    <div class="log-company">KBR — Chantilly, VA</div>
-                    <ul class="log-details">
-                        <li>Built an onboarding timeline to improve understanding of solution architecture workflows.
-                        </li>
-                        <li>Researching emerging AI applications for enterprise and operational use cases.</li>
-                        <li>Supporting AI-driven digital transformation and systems engineering initiatives.</li>
-                        <li>Presenting research findings, technical achievements, and project updates to executives
-                            during midterm and final reviews.</li>
-                        <li>Completed training in MBSE concepts, methodologies, and systems thinking.</li>
-                    </ul>
-                </div>
-                <div class="log-entry">
-                    <div class="log-date">July 2025 — Present</div>
-                    <h3 class="log-title">Technical Intern</h3>
-                    <div class="log-company">ManTech — Herndon, VA</div>
-                    <ul class="log-details">
-                        <li>IT support using ServiceNow, Okta Admin, and Asana for 50+ users.</li>
-                        <li>Created AI-powered knowledge base using NotebookLM.</li>
-                        <li>Reduced resolution times through cross-functional collaboration.</li>
-                    </ul>
-                </div>
-                <div class="log-entry">
-                    <div class="log-date">Summer 2024</div>
-                    <h3 class="log-title">Software Engineer Intern</h3>
-                    <div class="log-company">Noblis — Reston, VA</div>
-                    <ul class="log-details">
-                        <li>Integrated REST APIs with Redis and Kafka for AI/ML apps.</li>
-                        <li>Contributed to a 1000% increase in system detections.</li>
-                        <li>Dockerized deployments and managed CI/CD with Git.</li>
-                    </ul>
-                </div>
-                <div class="log-entry">
-                    <div class="log-date">2023 — Present</div>
-                    <h3 class="log-title">Technical Founder</h3>
-                    <div class="log-company">Determan Tech Help — Falls Church, VA</div>
-                    <ul class="log-details">
-                        <li>Scaled tech support business to 100+ clients with 5-star rating.</li>
-                        <li>Built custom scheduling platform using Node.js and CloudFlare.</li>
-                    </ul>
+    <main id="main">
+        <!-- Hero -->
+        <section id="hero" class="hero">
+            <p class="status-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                AI / DevOps Engineer @ MITRE
+            </p>
+            <h1 class="hero-name">Cole Determan</h1>
+            <p class="hero-subtitle">
+                M.Eng. Computer Science student at Virginia Tech and <span class="nowrap">AI / DevOps Engineer</span> at MITRE, focused on
+                building scalable cloud infrastructure, AI-driven workflows, and user-centric applications.
+            </p>
+            <p class="hero-meta mono">Experience at KBR · ManTech · Noblis &nbsp;/&nbsp; Founder, Determan Tech Help</p>
+            <div class="hero-actions">
+                <a href="assets/ColeDetermanResume.pdf" target="_blank" rel="noopener" class="btn primary">
+                    <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Download Resume
+                </a>
+                <a href="#projects" class="btn secondary">View Work</a>
+                <div class="hero-socials">
+                    <a href="https://github.com/tacoz234" target="_blank" rel="noopener" class="social-link" aria-label="GitHub">
+                        <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/in/coledeterman" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn">
+                        <svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>
+                    </a>
                 </div>
             </div>
         </section>
 
-        <section id="education" class="log-section reveal">
-            <div class="log-label">Education</div>
-            <div class="log-entries">
-                <div class="log-entry">
-                    <div class="log-date">Expected May 2027</div>
-                    <h3 class="log-title">M.Eng. Computer Science, AI Focus</h3>
-                    <div class="log-company">Virginia Tech — Alexandria, VA</div>
-                    <div class="coursework-group">
-                        <div class="coursework-title">Relevant Coursework</div>
-                        <div class="course-tags">
-                            <span class="course-tag">Introduction to Artificial Intelligence</span>
-                            <span class="course-tag">Introduction to Machine Learning</span>
-                            <span class="course-tag">AI Tools for Software Engineering</span>
-                            <span class="course-tag">Mobile Application Development</span>
+        <div class="container">
+            <!-- Selected Work -->
+            <section id="projects" class="work reveal" aria-labelledby="projects-title">
+                <h2 class="section-title" id="projects-title">Selected Work</h2>
+
+                <div class="featured-grid">
+                    <article class="project-card featured" data-project="carryover">
+                        <div class="project-media"><img src="assets/thumbs/carryover.webp" alt="" width="1150" height="960" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h3><button type="button" class="project-open" aria-haspopup="dialog">Carryover<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+                            <p class="project-summary">Encrypted, cross-platform clipboard sharing for macOS, Windows, Linux, and iPhone, with no cloud account required.</p>
+                            <p class="project-stack mono">Rust / Swift / Local Network</p>
+                            <div class="project-links">
+                                <a class="project-link" href="https://github.com/tacoz234/CarryOver" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+                                <a class="project-link" href="https://tacoz234.github.io/CarryOver/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>Live site</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card featured" data-project="blackout">
+                        <div class="project-media"><img src="assets/blackout.svg" alt="" width="1200" height="900" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h3><button type="button" class="project-open" aria-haspopup="dialog">Blackout<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+                            <p class="project-summary">A lightweight native app for macOS, Windows, and Linux that turns any or all displays pure black to protect OLED screens.</p>
+                            <p class="project-stack mono">Swift / C# / Python</p>
+                            <div class="project-links">
+                                <a class="project-link" href="https://github.com/tacoz234/blackout" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+                                <a class="project-link" href="https://github.com/tacoz234/blackout/releases" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>Releases</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card featured" data-project="isopod">
+                        <div class="project-media"><img src="assets/thumbs/isopod.webp" alt="" width="1200" height="844" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h3><button type="button" class="project-open" aria-haspopup="dialog">Isopod<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+                            <p class="project-summary">A Minecraft server management application using Docker for containerization and a Python backend for server control.</p>
+                            <p class="project-stack mono">Docker / Python / REST APIs</p>
+                            <div class="project-links">
+                                <a class="project-link" href="https://github.com/Isopod-Project/Isopod" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a>
+                                <a class="project-link" href="https://isopod-project.github.io/Isopod-Website/#tech" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>Live site</span></a>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="project-card featured" data-project="venn-daily">
+                        <div class="project-media"><img src="assets/thumbs/venndaily.webp" alt="" width="1040" height="700" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h3><button type="button" class="project-open" aria-haspopup="dialog">Venn-Daily<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h3>
+                            <p class="project-summary">A daily deduction word puzzle played on an interactive 3-circle SVG Venn diagram.</p>
+                            <p class="project-stack mono">JavaScript / HTML / CSS / SVG</p>
+                            <div class="project-links">
+                                <a class="project-link" href="https://tacoz234.github.io/venndaily/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg><span>Live site</span></a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <h3 class="subsection-title">More projects</h3>
+                <div class="more-grid">
+                    <article class="project-card compact" data-project="xact-training">
+                        <div class="project-media is-portrait"><img src="assets/thumbs/xact-training.webp" alt="" width="552" height="1200" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4><button type="button" class="project-open" aria-haspopup="dialog">Xact Training<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+                            <p class="project-stack mono">SwiftUI / Firebase</p>
+                        </div>
+                    </article>
+                    <article class="project-card compact" data-project="superman">
+                        <div class="project-media"><img src="assets/thumbs/superman.webp" alt="" width="1200" height="646" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4><button type="button" class="project-open" aria-haspopup="dialog">Superman Game<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+                            <p class="project-stack mono">Unreal Engine / Vector Math</p>
+                        </div>
+                    </article>
+                    <article class="project-card compact" data-project="nox-web">
+                        <div class="project-media is-portrait"><img src="assets/thumbs/noxcuses.webp" alt="" width="432" height="934" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4><button type="button" class="project-open" aria-haspopup="dialog">NoXcuses Web<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+                            <p class="project-stack mono">Full-Stack / Personal Server</p>
+                        </div>
+                    </article>
+                    <article class="project-card compact" data-project="brave-icon-changer">
+                        <div class="project-media"><img src="assets/thumbs/brave_icon_changer.webp" alt="" width="810" height="760" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4><button type="button" class="project-open" aria-haspopup="dialog">Custom Brave Icon Changer<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+                            <p class="project-stack mono">Python / Tkinter / Batch</p>
+                        </div>
+                    </article>
+                    <article class="project-card compact" data-project="tech-help">
+                        <div class="project-media"><img src="assets/thumbs/determantechhelp.webp" alt="" width="1200" height="660" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4><button type="button" class="project-open" aria-haspopup="dialog">Tech Help Website<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+                            <p class="project-stack mono">Node.js / CloudFlare</p>
+                        </div>
+                    </article>
+                    <article class="project-card compact" data-project="terminal-spreadsheet">
+                        <div class="project-media"><img src="assets/thumbs/terminal-spreadsheet-demo.webp" alt="" width="1008" height="544" loading="lazy" decoding="async"></div>
+                        <div class="project-body">
+                            <h4><button type="button" class="project-open" aria-haspopup="dialog">Terminal Spreadsheet<svg class="icon open-cue" aria-hidden="true"><use href="#i-chevron"/></svg></button></h4>
+                            <p class="project-stack mono">Ruby / CLI</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Experience -->
+            <section id="experience" class="log-section reveal" aria-labelledby="experience-title">
+                <h2 class="section-title log-label" id="experience-title">Experience</h2>
+                <div class="log-entries">
+                    <div class="log-entry">
+                        <p class="log-date mono">Jan 2027 — Present</p>
+                        <h3 class="log-title">AI / DevOps Engineer</h3>
+                        <p class="log-company">MITRE — McLean, VA (Hybrid)</p>
+                        <ul class="log-details">
+                            <li>Designing, prototyping, and delivering CI/CD pipelines, containerized deployments, and
+                                cloud/on-premises infrastructure automation.</li>
+                            <li>Integrating AI/ML capabilities and MLOps workflows into modern software and systems
+                                engineering practices.</li>
+                            <li>Collaborating with multidisciplinary teams to advance digital engineering and systems
+                                transformation initiatives.</li>
+                        </ul>
+                    </div>
+                    <div class="log-entry">
+                        <p class="log-date mono">Aug 2026 — Dec 2026</p>
+                        <h3 class="log-title">Junior Cloud DevOps Engineer</h3>
+                        <p class="log-company">KBR — Remote</p>
+                        <ul class="log-details">
+                            <li>Supported mission-critical government cloud modernization efforts, contributing to the
+                                development, automation, and operation of secure hybrid cloud environments.</li>
+                            <li>Collaborated with cloud architects, software engineers, and infrastructure teams to
+                                modernize enterprise workloads and improve operational efficiency.</li>
+                            <li>Implemented DevOps best practices across cloud and on-premises environments.</li>
+                        </ul>
+                    </div>
+                    <div class="log-entry">
+                        <p class="log-date mono">May 2026 — Aug 2026</p>
+                        <h3 class="log-title">Solution Architect Intern</h3>
+                        <p class="log-company">KBR — Chantilly, VA</p>
+                        <ul class="log-details">
+                            <li>Built an onboarding timeline to improve understanding of solution architecture workflows.</li>
+                            <li>Researching emerging AI applications for enterprise and operational use cases.</li>
+                            <li>Supporting AI-driven digital transformation and systems engineering initiatives.</li>
+                            <li>Presenting research findings, technical achievements, and project updates to executives
+                                during midterm and final reviews.</li>
+                            <li>Completed training in MBSE concepts, methodologies, and systems thinking.</li>
+                        </ul>
+                    </div>
+                    <div class="log-entry">
+                        <p class="log-date mono">July 2025 — Present</p>
+                        <h3 class="log-title">Technical Intern</h3>
+                        <p class="log-company">ManTech — Herndon, VA</p>
+                        <ul class="log-details">
+                            <li>IT support using ServiceNow, Okta Admin, and Asana for 50+ users.</li>
+                            <li>Created AI-powered knowledge base using NotebookLM.</li>
+                            <li>Reduced resolution times through cross-functional collaboration.</li>
+                        </ul>
+                    </div>
+                    <div class="log-entry">
+                        <p class="log-date mono">Summer 2024</p>
+                        <h3 class="log-title">Software Engineer Intern</h3>
+                        <p class="log-company">Noblis — Reston, VA</p>
+                        <ul class="log-details">
+                            <li>Integrated REST APIs with Redis and Kafka for AI/ML apps.</li>
+                            <li>Contributed to a 1000% increase in system detections.</li>
+                            <li>Dockerized deployments and managed CI/CD with Git.</li>
+                        </ul>
+                    </div>
+                    <div class="log-entry">
+                        <p class="log-date mono">2023 — Present</p>
+                        <h3 class="log-title">Technical Founder</h3>
+                        <p class="log-company">Determan Tech Help — Falls Church, VA</p>
+                        <ul class="log-details">
+                            <li>Scaled tech support business to 100+ clients with 5-star rating.</li>
+                            <li>Built custom scheduling platform using Node.js and CloudFlare.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section id="skills" class="log-section reveal" aria-labelledby="skills-title">
+                <h2 class="section-title log-label" id="skills-title">Skills</h2>
+                <div class="skills-groups">
+                    <div class="skill-group">
+                        <h3 class="skill-group-title mono">Languages</h3>
+                        <dl class="skill-list">
+                            <div><dt>Python</dt><dd>Algorithm design, data science, and internship work at Noblis.</dd></div>
+                            <div><dt>Java</dt><dd>Core language for academic projects, including data structures and software engineering.</dd></div>
+                            <div><dt>JavaScript</dt><dd>Full-stack development for personal projects, including React and Node.js.</dd></div>
+                            <div><dt>Rust</dt><dd>Systems programming and memory safety; used to build Carryover.</dd></div>
+                            <div><dt>Swift</dt><dd>iOS and macOS development, including Xact Training, Carryover, and Blackout.</dd></div>
+                            <div><dt>C</dt><dd>Low-level systems programming and hardware interaction.</dd></div>
+                            <div><dt>Ruby</dt><dd>Scripting and the Terminal Spreadsheet project.</dd></div>
+                            <div><dt>SQL</dt><dd>Database design and complex querying.</dd></div>
+                        </dl>
+                    </div>
+                    <div class="skill-group">
+                        <h3 class="skill-group-title mono">Infrastructure</h3>
+                        <dl class="skill-list">
+                            <div><dt>Docker</dt><dd>Containerization for consistent deployments, heavily used at Noblis.</dd></div>
+                            <div><dt>Kafka</dt><dd>Distributed streaming for high-throughput data at Noblis.</dd></div>
+                            <div><dt>Git</dt><dd>Version control for team and personal projects, including branching and CI/CD.</dd></div>
+                        </dl>
+                        <h3 class="skill-group-title mono">Data &amp; Docs</h3>
+                        <dl class="skill-list">
+                            <div><dt>NumPy</dt><dd>Mathematical computing for machine learning and data analysis.</dd></div>
+                            <div><dt>LaTeX</dt><dd>Technical reports and academic papers.</dd></div>
+                        </dl>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section id="education" class="log-section reveal" aria-labelledby="education-title">
+                <h2 class="section-title log-label" id="education-title">Education</h2>
+                <div class="log-entries">
+                    <div class="log-entry">
+                        <p class="log-date mono">Expected May 2027</p>
+                        <h3 class="log-title">M.Eng. Computer Science, AI Focus</h3>
+                        <p class="log-company">Virginia Tech — Alexandria, VA</p>
+                        <div class="coursework-group">
+                            <p class="coursework-title mono">Relevant Coursework</p>
+                            <ul class="course-tags">
+                                <li class="course-tag">Introduction to Artificial Intelligence</li>
+                                <li class="course-tag">Introduction to Machine Learning</li>
+                                <li class="course-tag">AI Tools for Software Engineering</li>
+                                <li class="course-tag">Mobile Application Development</li>
+                            </ul>
                         </div>
                     </div>
-                </div>
-                <div class="log-entry">
-                    <div class="log-date">May 2026</div>
-                    <h3 class="log-title">B.S. Computer Science</h3>
-                    <div class="log-company">James Madison University — Harrisonburg, VA</div>
-                    <div class="log-date" style="margin-top: 0.5rem;">GPA: 3.55/4.00 — Cum Laude</div>
-                    <div class="coursework-group">
-                        <div class="coursework-title">Relevant Coursework</div>
-                        <div class="course-tags">
-                            <span class="course-tag">Introduction to Programming</span>
-                            <span class="course-tag">Advanced Programming</span>
-                            <span class="course-tag">Discrete Structures</span>
-                            <span class="course-tag">Algorithms & Data Structures</span>
-                            <span class="course-tag">Software Engineering</span>
-                            <span class="course-tag">Computer Systems</span>
-                            <span class="course-tag">Programming Languages</span>
-                            <span class="course-tag">Design & Analysis Algorithms</span>
-                            <span class="course-tag">Application Development</span>
-                            <span class="course-tag">Database Systems</span>
-                            <span class="course-tag">Database Queries</span>
-                            <span class="course-tag">Machine Learning</span>
-                            <span class="course-tag">Introduction to Data</span>
-                            <span class="course-tag">Data Analysis & Visualization</span>
-                            <span class="course-tag">Advanced Computer Networks</span>
-                        </div>
+                    <div class="log-entry">
+                        <p class="log-date mono">May 2026</p>
+                        <h3 class="log-title">B.S. Computer Science</h3>
+                        <p class="log-company">James Madison University — Harrisonburg, VA</p>
+                        <p class="log-honors">GPA 3.55 / 4.00 — Cum Laude</p>
+                        <details class="coursework-group">
+                            <summary class="coursework-title mono">Relevant Coursework (15)</summary>
+                            <ul class="course-tags">
+                                <li class="course-tag">Introduction to Programming</li>
+                                <li class="course-tag">Advanced Programming</li>
+                                <li class="course-tag">Discrete Structures</li>
+                                <li class="course-tag">Algorithms &amp; Data Structures</li>
+                                <li class="course-tag">Software Engineering</li>
+                                <li class="course-tag">Computer Systems</li>
+                                <li class="course-tag">Programming Languages</li>
+                                <li class="course-tag">Design &amp; Analysis Algorithms</li>
+                                <li class="course-tag">Application Development</li>
+                                <li class="course-tag">Database Systems</li>
+                                <li class="course-tag">Database Queries</li>
+                                <li class="course-tag">Machine Learning</li>
+                                <li class="course-tag">Introduction to Data</li>
+                                <li class="course-tag">Data Analysis &amp; Visualization</li>
+                                <li class="course-tag">Advanced Computer Networks</li>
+                            </ul>
+                        </details>
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Projects Grid -->
-        <section id="projects" class="reveal">
-            <div class="log-label" style="margin-bottom: 2rem;">Selected Work</div>
-            <div class="projects-grid-minimal">
-                <div class="project-minimal-card" data-project="carryover">
-                    <img src="assets/carryover.png" alt="Carryover" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Carryover</h3>
-                        <p class="mono">Rust / Swift / Local Network</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="github"></i>
-                        <i data-lucide="external-link"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="venn-daily">
-                    <img src="assets/venndaily.png" alt="Venn-Daily" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Venn-Daily</h3>
-                        <p class="mono">JavaScript / HTML / CSS / SVG</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="external-link"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="blackout">
-                    <img src="assets/blackout.svg" alt="Blackout" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Blackout</h3>
-                        <p class="mono">Swift / C# / Python</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="github"></i>
-                        <i data-lucide="external-link"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="isopod">
-                    <img src="assets/isopod.png" alt="Isopod" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Isopod</h3>
-                        <p class="mono">Docker / Python / REST APIs</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="github"></i>
-                        <i data-lucide="external-link"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="xact-training">
-                    <img src="assets/xact-training.png" alt="Xact Training" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Xact Training</h3>
-                        <p class="mono">SwiftUI / Firebase</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="github"></i>
-                        <i data-lucide="external-link"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="superman">
-                    <img src="assets/superman.png" alt="Superman Game" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Superman Game</h3>
-                        <p class="mono">Unreal Engine / Vector Math</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="github"></i>
-                        <i data-lucide="play-circle"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="nox-web">
-                    <img src="assets/noxcuses.png" alt="NoXcuses Web App" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>NoXcuses Web</h3>
-                        <p class="mono">Full-Stack / Personal Server</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="github"></i>
-                        <i data-lucide="external-link"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="brave-icon-changer">
-                    <img src="assets/brave_icon_changer.png" alt="Brave Icon Changer" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Custom Brave Icon Changer</h3>
-                        <p class="mono">Python / Web Development</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="github"></i>
-                        <i data-lucide="external-link"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="tech-help">
-                    <img src="assets/determantechhelp.png" alt="Tech Help" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Tech Help Website</h3>
-                        <p class="mono">Node.js / CloudFlare</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="link"></i>
-                        <i data-lucide="external-link"></i>
-                    </div>
-                </div>
-                <div class="project-minimal-card" data-project="terminal-spreadsheet">
-                    <img src="assets/terminal-spreadsheet-demo.png" alt="Terminal Spreadsheet" class="project-minimal-img">
-                    <div class="project-minimal-info">
-                        <h3>Terminal Spreadsheet</h3>
-                        <p class="mono">Ruby / CLI</p>
-                    </div>
-                    <div class="project-hover-icons">
-                        <i data-lucide="play-circle"></i>
-                    </div>
-                </div>
-            </div>
-        </section>
+            <!-- Contact -->
+            <section id="contact" class="contact reveal" aria-labelledby="contact-title">
+                <h2 class="display-text contact-title" id="contact-title">Get in touch</h2>
+                <ul class="mono contact-links">
+                    <li><a href="mailto:coledeterman@gmail.com">coledeterman@gmail.com</a></li>
+                    <li><a href="https://linkedin.com/in/coledeterman" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="https://github.com/tacoz234" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="tel:+15714802068">(571)-480-2068</a></li>
+                </ul>
+            </section>
+        </div>
+    </main>
 
-        <!-- Contact -->
-        <section id="contact" class="reveal" style="border-bottom: none; text-align: center;">
-            <h2 class="display-text" style="font-size: clamp(3rem, 10vw, 8rem); margin-bottom: 2rem;">Get in touch</h2>
-            <div class="mono contact-links">
-                <a href="mailto:coledeterman@gmail.com">coledeterman@gmail.com</a>
-                <a href="https://linkedin.com/in/coledeterman" target="_blank">LinkedIn</a>
-                <a href="https://github.com/tacoz234" target="_blank">GitHub</a>
-                <a href="tel:+15714802068">(571)-480-2068</a>
-            </div>
-        </section>
-    </div>
-
-    <!-- Modal for Project Details -->
-    <div id="project-modal" class="project-modal-overlay">
+    <!-- Project detail dialog -->
+    <dialog id="project-modal" class="project-modal" aria-labelledby="modal-title">
         <div class="project-modal-content">
-            <span class="project-modal-close">&times;</span>
+            <button type="button" class="project-modal-close" aria-label="Close project details" autofocus>
+                <svg class="icon" aria-hidden="true"><use href="#i-x"/></svg>
+            </button>
             <h2 id="modal-title"></h2>
+            <p id="modal-stack" class="mono"></p>
             <div id="modal-image"></div>
             <p id="modal-description"></p>
             <div id="modal-actions" class="modal-actions"></div>
         </div>
-    </div>
+    </dialog>
 
     <script src="script.js"></script>
 </body>
